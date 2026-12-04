@@ -1,0 +1,38 @@
+<!--
+slug: cuando-revisar-el-cuadro-electrico
+titulo: ¿Cuándo hay que revisar el cuadro eléctrico?
+resumen: Cuatro señales de que tu cuadro necesita una revisión, explicadas para cualquiera y sin abrir nada.
+etiqueta: Seguridad
+fecha: 2026-12-04
+cta: ¿Has marcado alguna señal?
+-->
+<p>El cuadro eléctrico suele pasar años sin que nadie lo mire. Estas señales indican que conviene revisarlo. Para comprobarlas <strong>no tienes que abrirlo ni tocar cables</strong>.</p>
+
+<div class="sim">
+<h3>Marca lo que pasa en tu casa</h3>
+<label style="display:block;margin:10px 0"><input type="checkbox" class="sn"> No veo ningún diferencial, o no sé cuál es</label>
+<label style="display:block;margin:10px 0"><input type="checkbox" class="sn"> Los automáticos saltan a menudo</label>
+<label style="display:block;margin:10px 0"><input type="checkbox" class="sn"> Huele a quemado, hay manchas oscuras o algo se calienta</label>
+<label style="display:block;margin:10px 0"><input type="checkbox" class="sn"> Pulso el botón T del diferencial y no salta</label>
+<div class="msg" id="snmsg" role="status" aria-live="polite">No has marcado ninguna señal.</div>
+</div>
+
+<h2>Qué hacer</h2>
+<ul>
+<li>Si huele a quemado o algo se calienta, no esperes. Si puedes hacerlo sin tocar la zona dañada, baja el interruptor general y pide que lo revisen. Si hay humo o fuego, sal y llama al 112.</li>
+<li>No cambies un automático por otro más grande para que deje de saltar.</li>
+<li>Para el botón de prueba, mira <a href="/consejos/boton-test-del-diferencial/">cómo se pulsa el botón T</a>.</li>
+</ul>
+
+<div class="nota"><strong>Ojo:</strong> aunque no marques ninguna señal, eso no garantiza que la instalación esté bien. Con el comprobador multifunción se miden cosas que a simple vista no se ven, como el aislamiento, la tierra y el disparo del diferencial.</div>
+
+<script>
+(function(){
+  var c=document.querySelectorAll('.sn'),m=document.getElementById('snmsg');
+  c.forEach(function(x){x.onchange=function(){
+    var n=document.querySelectorAll('.sn:checked').length;
+    m.textContent=n?'Has marcado '+n+(n>1?' señales':' señal')+': conviene revisar el cuadro.':'No has marcado ninguna señal.';
+    m.className='msg'+(n?' bad':'');
+  }});
+})();
+</script>
