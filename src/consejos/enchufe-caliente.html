@@ -1,0 +1,40 @@
+<!--
+slug: enchufe-caliente
+titulo: Mi enchufe se calienta: qué significa y qué hacer
+resumen: Un enchufe o una clavija caliente no es normal. Te cuento las causas más habituales y qué hacer en cada caso, sin abrir nada.
+etiqueta: Seguridad
+fecha: 2026-12-06
+cta: ¿Tienes un enchufe que se calienta?
+-->
+<p>Un enchufe que se calienta, una clavija que quema al tocarla o una regleta con olor a plástico no son normales. Casi siempre es una <strong>conexión floja</strong>, un <strong>enchufe gastado</strong> o <strong>demasiado aparato conectado</strong> a la vez.</p>
+
+<div class="sim">
+<h3>¿Qué notas?</h3>
+<label style="display:block;margin:10px 0"><input type="radio" name="ec" value="1"> Está templado y lo uso con una estufa o un calefactor</label>
+<label style="display:block;margin:10px 0"><input type="radio" name="ec" value="2"> Está muy caliente, no puedo ni tocarlo</label>
+<label style="display:block;margin:10px 0"><input type="radio" name="ec" value="3"> Hay una mancha negra, plástico derretido u olor a quemado</label>
+<div class="msg" id="ecmsg" role="status" aria-live="polite">Elige una opción.</div>
+</div>
+
+<h2>Qué suele pasar</h2>
+<ul>
+<li>Las estufas, calefactores y radiadores gastan mucho. Mejor enchufarlos directos a la pared, nunca a una regleta ni a un alargador fino.</li>
+<li>Si la clavija queda floja, hace mal contacto y el contacto flojo calienta.</li>
+<li>Un enchufe viejo o con las conexiones sueltas por dentro también puede calentarse.</li>
+</ul>
+
+<div class="nota"><strong>Ojo:</strong> no pongas un automático más grande para que deje de saltar, ni sigas usando un enchufe quemado. Si el enchufe está caliente, que lo mire un electricista antes de volver a usarlo.</div>
+
+<script>
+(function(){
+  var r=document.querySelectorAll('input[name=ec]'),m=document.getElementById('ecmsg');
+  var t={
+    '1':['Puede ser solo carga alta. Desenchufa, deja que se enfríe y vuelve a enchufarlo directo a la pared, sin regleta. Si se vuelve a calentar, que lo revisen.',''],
+    '2':['No lo uses. Desenchúfalo y no vuelvas a conectar nada ahí hasta que lo revise un electricista.','bad'],
+    '3':['No lo toques. Si puedes hacerlo sin riesgo, baja el interruptor de esa línea o el general y pide revisión urgente. Si hay humo o fuego, sal y llama al 112.','bad']
+  };
+  r.forEach(function(x){x.onchange=function(){
+    var v=t[x.value];m.textContent=v[0];m.className='msg'+(v[1]?' '+v[1]:'');
+  }});
+})();
+</script>
